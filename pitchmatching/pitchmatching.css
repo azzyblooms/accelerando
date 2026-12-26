@@ -1,0 +1,31 @@
+
+@font-face {
+    font-family: 'century';
+    src: url(/assets/centurycondensedbold.ttf);
+}
+
+body {
+    background-color:aliceblue;
+    margin:0;
+}
+
+html {
+    overflow-x:hidden;
+}
+
+#topbar {
+    padding:10px;
+    border-bottom: 5px solid black;
+    width:100vw;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.topbarlink {
+    text-decoration:none;
+    font-size:15px;
+    padding:5px;
+    border:2px solid black;
+    margin-left:5px;
+}
