@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <head>
     <title>Accelerando</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pitchmatching.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 </head>
 <body>
@@ -13,10 +13,31 @@
     <div id="listenbutton">
         Listen for a pitch. Then, match it here.
     </div>
-    <label for="pitchslider">Pitch (Hz):</label>
-    <input type="range" id="pitchslider" min="44" max="1760" value="440" step="1" >
+    <div id="listenerwrap">
+        <img id="listener" src="/images/mole.png" width="100px">
+    </div>
+    <div id="pitchwrapper">
+        <input type="range" id="pitchslider" min="44" max="1760" value="440" step="1" >
+        <div id="pitchvalue">440 Hz (A4)</div>
+    </div>
+
+    <div id="settingsbox">
+        <div id="listencolumn">
+            <div id="listentext">Listen</div>
+            <div id="lsinebutton" class="tonebutton">Sine</div>
+            <div id="lsquarebutton" class="tonebutton">Square</div>
+            <div id="lsawbutton" class="tonebutton">Saw</div>
+            <div id="ltrianglebutton" class="tonebutton">Triangle</div>
+        </div>
+        <div id="playcolumn">
+            <div id="playtext">Play</div>
+            <div id="psinebutton" class="tonebutton">Sine</div>
+            <div id="psquarebutton" class="tonebutton">Square</div>
+            <div id="psawbutton" class="tonebutton">Saw</div>
+            <div id="ptrianglebutton" class="tonebutton">Triangle</div>
+        </div>
+    </div>
 
 
-
-
+    <script src="pitchmatching.js"></script>
 </body>

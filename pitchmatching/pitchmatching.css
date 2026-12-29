@@ -5,7 +5,7 @@
 }
 
 body {
-    background-color:aliceblue;
+    background-color:rgb(83, 161, 144);
     margin:0;
 }
 
@@ -28,4 +28,99 @@ html {
     padding:5px;
     border:2px solid black;
     margin-left:5px;
+}
+#listenbutton {
+    text-align: center;
+    margin-top:50px;
+    font-size:30px;
+    font-family:century;
+}
+
+#listenerwrap {
+    margin-top:30px;
+    image-rendering: pixelated;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#listener {
+    filter:sepia(0)
+}
+
+#pitchwrapper {
+    display:flex;
+    justify-content: space-evenly;
+    margin-top:30px;
+    align-items:center;
+    gap:100px;
+}
+#pitchvalue {
+    min-width: 0;
+    overflow:hidden;
+    width:150px;
+    
+    flex-shrink: 0;
+    white-space:nowrap;
+}
+#pitchslider {
+    flex-shrink: 0;
+}
+
+#settingsbox {
+    border:5px solid black;
+    width:200px;
+    height:400px;
+    padding:10px;
+    display:flex;
+    justify-content: space-between;
+    justify-self:center;
+    margin-top:30px;
+    background-color:rgb(33, 87, 69);
+}
+
+#playcolumn {
+    display:flex;
+    text-align:center;
+    flex-direction: column;
+}
+
+#listencolumn {
+    display:flex;
+    text-align:center;
+    flex-direction: column;
+}
+.tonebutton {
+    color:white;
+    font-family: cursive;
+    border:3px solid black;
+    text-align:center;
+    padding:5px;
+    margin-bottom:10px;
+    background-color: rgb(21, 85, 45);
+}
+
+#lsinebutton {
+    background-color: green;
+}
+#psinebutton {
+    background-color: green;
+}
+
+#listentext {
+    color:white;
+    font-family:cursive;
+    border:2px solid black;
+    font-size:14px;
+    margin-bottom:10px;
+    background-color: black;
+}
+
+#playtext {
+    color:white;
+    font-family:cursive;
+    border:2px solid black;
+    font-size:14px;
+    margin-bottom:10px;
+    background-color: black;
 }
