@@ -8,6 +8,7 @@
     <div id="topbar">
         <a href="/index.html" class="topbarlink">Home</a>
         <a href="/pitchmatching/pitchmatching.html" class="topbarlink">Pitch Matching</a>
+        <a href="/rhythmreading/rhythmreading.html" class="topbarlink">Rhythms</a>
     </div>
 
     <div id="listenbutton">
@@ -16,9 +17,17 @@
     <div id="listenerwrap">
         <img id="listener" src="/images/mole.png" width="100px">
     </div>
+    <div id="pitchbuttonwrap">
+        <div class="pitchbutton" id="listenagain">Listen</div>
+        <div class="pitchbutton" id="newpitch">New Pitch</div>
+        <div class="pitchbutton" id="checkanswer">Check Answer</div>
+    </div>
     <div id="pitchwrapper">
-        <input type="range" id="pitchslider" min="44" max="1760" value="440" step="1" >
+        <input type="range" id="pitchslider" min="55" max="1760" value="440" step="1" >
         <div id="pitchvalue">440 Hz (A4)</div>
+    </div>
+    <div id="resultbox">
+        <div id="answertext">Check Results First</div>
     </div>
 
     <div id="settingsbox">

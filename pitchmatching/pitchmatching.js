@@ -2,12 +2,15 @@ const pitchtext = document.getElementById('pitchvalue')
 const pitchslider = document.getElementById('pitchslider')
 const notes = ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B']
 
+userpitch = 440;
+
 pitchslider.addEventListener('input', (event) => {
     midinote = Math.round(69 + 12 * Math.log2(event.target.value / 440))
     note = notes[midinote % 12];
     octave = Math.floor(midinote / 12) - 1
     pitchtext.textContent = `${event.target.value} Hz (${note}${octave})`
     playsfx.playbackRate = event.target.value / 440;
+    userpitch = event.target.value;
     playsfx.loop = true;
     playsfx.play();
 })
@@ -20,6 +23,13 @@ pitchslider.addEventListener('mousedown', () => {
 pitchslider.addEventListener('mouseup', () => {
     playsfx.loop = false;
 })
+destinationpitch = 440;
+document.addEventListener('DOMContentLoaded', () => {
+    destinationpitch = Math.floor(((Math.random() * (1760 - 55 + 1)) + 55))
+    listensfx.playbackRate = destinationpitch / 440
+    console.log(destinationpitch)
+})
+
 
 
 listensfx = new Audio('/audio/sine.wav')
@@ -65,6 +75,7 @@ lsinebutton.addEventListener('mousedown', () => {
     lsquarebutton.style.backgroundColor = 'rgb(21, 85, 45)'
     lsawbutton.style.backgroundColor = 'rgb(21, 85, 45)'
     ltrianglebutton.style.backgroundColor = 'rgb(21, 85, 45)'
+    listensfx.playbackRate = destinationpitch / 440
 })
 
 lsquarebutton.addEventListener('mousedown', () => {
@@ -75,6 +86,7 @@ lsquarebutton.addEventListener('mousedown', () => {
     lsinebutton.style.backgroundColor = 'rgb(21, 85, 45)'
     lsawbutton.style.backgroundColor = 'rgb(21, 85, 45)'
     ltrianglebutton.style.backgroundColor = 'rgb(21, 85, 45)'
+    listensfx.playbackRate = destinationpitch / 440
 })
 
 lsawbutton.addEventListener('mousedown', () => {
@@ -85,6 +97,7 @@ lsawbutton.addEventListener('mousedown', () => {
     lsinebutton.style.backgroundColor = 'rgb(21, 85, 45)'
     lsquarebutton.style.backgroundColor = 'rgb(21, 85, 45)'
     ltrianglebutton.style.backgroundColor = 'rgb(21, 85, 45)'
+    listensfx.playbackRate = destinationpitch / 440
 })
 
 ltrianglebutton.addEventListener('mousedown', () => {
@@ -95,6 +108,7 @@ ltrianglebutton.addEventListener('mousedown', () => {
     lsquarebutton.style.backgroundColor = 'rgb(21, 85, 45)'
     lsawbutton.style.backgroundColor = 'rgb(21, 85, 45)'
     lsinebutton.style.backgroundColor = 'rgb(21, 85, 45)'
+    listensfx.playbackRate = destinationpitch / 440
 })
 
 psinebutton.addEventListener('mousedown', () => {
@@ -136,3 +150,64 @@ ptrianglebutton.addEventListener('mousedown', () => {
     psawbutton.style.backgroundColor = 'rgb(21, 85, 45)'
     psinebutton.style.backgroundColor = 'rgb(21, 85, 45)'
 })
+
+const listenbutton = document.getElementById('listenagain')
+const newpitchbutton = document.getElementById('newpitch')
+const checkanswerbutton = document.getElementById('checkanswer')
+const answertext = document.getElementById('answertext')
+
+newpitchbutton.addEventListener('mousedown', () => {
+    destinationpitch = Math.floor(((Math.random() * (1760 - 55 + 1)) + 55))
+    listensfx.playbackRate = destinationpitch / 440
+    console.log(destinationpitch)
+})
+
+listenbutton.addEventListener('mousedown', () => {
+    listensfx.loop = false;
+    listensfx.play();
+})
+
+checkanswerbutton.addEventListener('mousedown', () => {
+    displayedpitch = 0;
+    displaypitchtext();
+})
+
+function displaypitchtext() {
+    displayedpitch += destinationpitch / 50
+    if(displayedpitch > destinationpitch) {
+        displayedpitch = destinationpitch
+        answertext.textContent = `${Math.round(displayedpitch)} Hz`
+        setTimeout(() => {
+            comparescores();
+        }, 1500)
+        return;
+    }
+    answertext.textContent = `${Math.round(displayedpitch)} Hz`
+    setTimeout(() => {
+        displaypitchtext();
+    }, 10)
+}
+
+function comparescores() {
+    //proximity = destinationpitch - userpitch;
+    proximity = Math.abs(1200 * Math.log2(destinationpitch / userpitch))
+    if(proximity == 0) {
+        answertext.textContent = "Perfect!"
+    } else if(Math.abs(proximity) <= 5) {
+        answertext.textContent = "In tune!"
+    } else if(Math.abs(proximity) <= 20) {
+        answertext.textContent = "Close!"
+    } else if(Math.abs(proximity) <= 50) {
+        answertext.textContent = "Ouchie."
+    } else if(Math.abs(proximity > 50)) {
+        answertext.textContent = "Wrong note!"
+    }
+    setTimeout(() => {
+        destinationpitch = Math.floor(((Math.random() * (1760 - 55 + 1)) + 55))
+        listensfx.playbackRate = destinationpitch / 440
+        console.log(destinationpitch)
+        listensfx.loop = false;
+        listensfx.play();
+        answertext.textContent = ""
+    }, 2000)
+}

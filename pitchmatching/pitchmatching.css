@@ -124,3 +124,26 @@ html {
     margin-bottom:10px;
     background-color: black;
 }
+
+#pitchbuttonwrap {
+    display:flex;
+    gap:20px;
+    align-items: center;
+    justify-content: center;
+    margin-top:30px;
+}
+
+.pitchbutton {
+    border: 2px solid black;
+    padding:5px;
+    transition:transform ease 150ms;
+    background-color: rgb(147, 204, 147);
+}
+.pitchbutton:hover {
+    transform:scale(1.15)
+}
+
+#resultbox {
+    display:flex;
+    justify-content: center;
+}

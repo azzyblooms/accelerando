@@ -1,0 +1,111 @@
+#pagetitle {
+    text-align: center;
+    font-size:50px;
+    font-family: 'century';
+    font-style:italic;
+}
+@font-face {
+    font-family: 'century';
+    src: url(/assets/centurycondensedbold.ttf);
+}
+
+body {
+    background-color:aliceblue;
+    margin:0;
+}
+
+html {
+    overflow-x:hidden;
+}
+
+#topbar {
+    padding:10px;
+    border-bottom: 5px solid black;
+    width:100vw;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.topbarlink {
+    text-decoration:none;
+    font-size:15px;
+    padding:5px;
+    border:2px solid black;
+    margin-left:5px;
+}
+
+#how {
+    font-size:20px;
+    display:flex;
+    justify-content: center;
+}
+#optionsbox {
+    display:flex;
+    margin-top:15px;
+    justify-content: center;
+    gap:5px;
+    padding:5px;
+    flex-direction: column;
+    background-color: rgb(163, 64, 64);
+    align-items: center;
+    border:5px solid black;
+    width:200px;
+}
+
+.genericwrapper {
+    display:flex;
+    justify-content: center;
+}
+
+.rhythmoptionbutton {
+    border:3px solid black;
+    font-size:20px;
+    padding:5px;
+    background-color: rgb(241, 167, 167);
+}
+
+#return {
+    border:2px solid black;
+    font-size:15px;
+    padding:5px;
+    background-color: rgb(241, 167, 167);
+    display:flex;
+    justify-content: center;
+    margin-top:15px;
+}
+#keepbeatwrap {
+    display:none;
+}
+
+#textbutton {
+    border: 3px solid black;
+    display:flex;
+    width:100px;
+    align-items: center;
+    justify-content: center;
+    margin-top:10px;
+}
+#beattext {
+    font-size:20px;
+    margin-top:10px;
+
+}
+
+#listenwrap {
+    display:none;
+}
+
+#listenbutton {
+    border: 3px solid black;
+    display:flex;
+    width:100px;
+    align-items: center;
+    justify-content: center;
+    margin-top:10px;
+}
+#listentext {
+    font-size:20px;
+    margin-top:10px;
+
+}
